@@ -1,0 +1,224 @@
+# KSound-Monitor
+
+A lightweight system tray application for KDE Plasma that monitors the active audio output device and provides quick switching between available outputs.
+
+## Features
+
+- **Dynamic tray icon** - Changes based on the active audio output (headphones, speakers, HDMI, Bluetooth, etc.)
+- **Quick device switching** - Right-click menu to switch between available audio sinks
+- **Automatic updates** - Icon updates instantly when devices are plugged in, unplugged, or switched
+- **Native KDE integration** - Uses StatusNotifierItem protocol and respects Plasma's icon themes
+- **Configurable mappings** - Customize which icons are used for your devices
+- **Low resource usage** - Event-driven monitoring via `pactl subscribe`, no polling
+
+## Requirements
+
+- **Python 3.13+**
+- **KDE Plasma 6.x** (Wayland or X11)
+- **PipeWire** or **PulseAudio** audio server
+- **pactl** (from `pulseaudio-utils` or `pipewire-pulse`)
+- **PySide6** (Qt6 Python bindings)
+
+### Installing Dependencies
+
+**Arch Linux:**
+```bash
+sudo pacman -S python-pyside6 pipewire-pulse
+```
+
+**Fedora:**
+```bash
+sudo dnf install python3-pyside6 pipewire-pulseaudio
+```
+
+**Debian/Ubuntu:**
+```bash
+sudo apt install python3-pyside6 pipewire-pulse
+```
+
+## Installation
+
+### From Source (Recommended)
+
+```bash
+# Clone the repository
+git clone https://github.com/ksound-monitor/ksound-monitor.git
+cd ksound-monitor
+
+# Install in a virtual environment
+python -m venv .venv
+source .venv/bin/activate
+pip install .
+
+# Or install system-wide
+pip install .
+```
+
+### Development Mode
+
+```bash
+pip install -e .
+```
+
+This installs the package in editable mode, so changes to the source code take effect immediately.
+
+## Usage
+
+### Running
+
+```bash
+ksound-monitor
+```
+
+The application will appear in your system tray. Right-click the icon to see available audio outputs and switch between them.
+
+### Stopping
+
+Right-click the tray icon and select **Quit**, or press `Ctrl+C` in the terminal.
+
+## Autostart
+
+### Option 1: Desktop File (Recommended for Plasma)
+
+```bash
+cp data/ksound-monitor.desktop ~/.config/autostart/
+```
+
+### Option 2: Systemd User Service
+
+```bash
+# Copy the service file
+cp data/ksound-monitor.service ~/.config/systemd/user/
+
+# Enable and start the service
+systemctl --user enable --now ksound-monitor
+
+# Check status
+systemctl --user status ksound-monitor
+
+# View logs
+journalctl --user -u ksound-monitor -f
+```
+
+## Configuration
+
+Configuration is stored in `~/.config/ksound-monitor/config.toml`. A default configuration file is created automatically on first run.
+
+### Example Configuration
+
+```toml
+[mappings]
+# Pattern (regex) = "icon-name"
+# Patterns are matched case-insensitively against sink descriptions
+
+".*headphone.*" = "audio-headphones"
+".*headset.*" = "audio-headset"
+".*speaker.*" = "audio-speakers"
+".*hdmi.*" = "video-display"
+".*displayport.*" = "video-display"
+".*bluetooth.*" = "bluetooth-active"
+".*usb.*" = "audio-card"
+
+[settings]
+# Default icon when no pattern matches
+default_icon = "audio-volume-medium"
+
+# Fallback polling interval (seconds) if pactl subscribe fails
+poll_interval_seconds = 5
+```
+
+### Finding Sink Descriptions
+
+To see your audio devices and their descriptions:
+
+```bash
+pactl -f json list sinks | jq '.[].description'
+```
+
+Or for a simpler view:
+
+```bash
+pactl list sinks | grep -E "Name:|Description:"
+```
+
+Use these descriptions to create regex patterns in your config file.
+
+### Available Icons
+
+KSound-Monitor uses icons from your system's icon theme (typically Breeze on KDE). Common audio-related icons:
+
+- `audio-headphones` - Headphones
+- `audio-headset` - Headset with microphone
+- `audio-speakers` - Speakers
+- `audio-card` - Generic audio device
+- `video-display` - Display/monitor (for HDMI audio)
+- `bluetooth-active` - Bluetooth device
+- `audio-volume-high` / `audio-volume-medium` / `audio-volume-low` - Volume levels
+
+To browse all available icons, use a tool like:
+```bash
+# KDE icon viewer
+kiconexplorer
+```
+
+## Project Structure
+
+```
+ksound-monitor/
+├── src/ksound_monitor/
+│   ├── __init__.py      # Package metadata
+│   ├── __main__.py      # Entry point
+│   ├── app.py           # Main application wiring
+│   ├── config.py        # Configuration loading
+│   ├── monitor.py       # Audio event monitoring (pactl subscribe)
+│   ├── switcher.py      # Audio sink listing/switching (pactl)
+│   └── tray.py          # System tray icon and menu
+├── data/
+│   ├── ksound-monitor.desktop   # Autostart desktop entry
+│   ├── ksound-monitor.service   # Systemd user service
+│   └── icons/                   # Application icons
+├── config/
+│   └── ksound-monitor.toml.example
+├── pyproject.toml
+└── README.md
+```
+
+## Troubleshooting
+
+### Tray icon not appearing
+
+1. Ensure your Plasma system tray is configured to show the icon (right-click system tray → Configure)
+2. Check if other tray applications work
+3. Try running from terminal to see error messages
+
+### Icon not changing
+
+1. Check your config file patterns match your device descriptions
+2. Run `pactl list sinks` to verify device names
+3. Ensure the icon names exist in your icon theme
+
+### pactl not found
+
+Install PulseAudio utilities:
+```bash
+# Arch
+sudo pacman -S libpulse
+
+# Fedora
+sudo dnf install pulseaudio-utils
+
+# Debian/Ubuntu
+sudo apt install pulseaudio-utils
+```
+
+### Application crashes on PipeWire restart
+
+The application will automatically attempt to reconnect to the audio server. If it fails after 3 attempts, it falls back to polling mode.
+
+## License
+
+MIT License - see LICENSE file for details.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit issues and pull requests.

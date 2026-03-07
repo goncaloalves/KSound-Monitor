@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Symbolic icon for system tray (monochrome) -->
+  <!-- Replace with higher quality icon later -->
+  
+  <!-- Speaker cone -->
+  <path d="M3 5.5 L5.5 5.5 L8.5 2.5 L8.5 13.5 L5.5 10.5 L3 10.5 Z" 
+        fill="currentColor" stroke="none"/>
+  
+  <!-- Sound waves -->
+  <path d="M10.5 5.5 Q12.5 8 10.5 10.5" 
+        fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M12 3.5 Q15 8 12 12.5" 
+        fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

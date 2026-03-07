@@ -1,0 +1,20 @@
+[Unit]
+Description=KSound Monitor - Audio Output System Tray Agent
+Documentation=https://github.com/ksound-monitor/ksound-monitor
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ksound-monitor
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

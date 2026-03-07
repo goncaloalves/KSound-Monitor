@@ -1,0 +1,36 @@
+# KSound-Monitor Configuration
+# Copy this file to ~/.config/ksound-monitor/config.toml
+#
+# Device-to-icon mappings use regex patterns (case-insensitive).
+# Patterns are matched against the sink description from PulseAudio/PipeWire.
+# First matching pattern wins.
+
+[mappings]
+# Headphones and headsets
+".*headphone.*" = "audio-headphones"
+".*headset.*" = "audio-headset"
+
+# Speakers
+".*speaker.*" = "audio-speakers"
+
+# Display outputs (HDMI, DisplayPort)
+".*hdmi.*" = "video-display"
+".*displayport.*" = "video-display"
+".*dp.*output.*" = "video-display"
+
+# Bluetooth devices
+".*bluetooth.*" = "bluetooth-active"
+
+# USB audio devices
+".*usb.*" = "audio-card"
+
+# Add your custom mappings here:
+# ".*my-device.*" = "my-icon-name"
+
+[settings]
+# Default icon when no pattern matches
+default_icon = "audio-volume-medium"
+
+# Fallback polling interval in seconds
+# Used only if pactl subscribe fails to start
+poll_interval_seconds = 5

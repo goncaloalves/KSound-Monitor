@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Placeholder icon: Simple speaker/headphone hybrid -->
+  <!-- Replace with higher quality icon later -->
+  
+  <!-- Background circle -->
+  <circle cx="24" cy="24" r="22" fill="#3daee9" stroke="#1d99f3" stroke-width="2"/>
+  
+  <!-- Speaker cone -->
+  <path d="M16 18 L22 18 L28 12 L28 36 L22 30 L16 30 Z" 
+        fill="#fcfcfc" stroke="#232629" stroke-width="1.5" stroke-linejoin="round"/>
+  
+  <!-- Sound waves -->
+  <path d="M32 18 Q36 24 32 30" 
+        fill="none" stroke="#fcfcfc" stroke-width="2" stroke-linecap="round"/>
+  <path d="M35 14 Q42 24 35 34" 
+        fill="none" stroke="#fcfcfc" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=KSound Monitor
+GenericName=Audio Output Monitor
+Comment=System tray agent for monitoring and switching audio output devices
+Exec=ksound-monitor
+Icon=audio-card
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Qt;KDE;
+Keywords=audio;sound;speakers;headphones;output;pulseaudio;pipewire;
+StartupNotify=false
+X-KDE-autostart-condition=true
