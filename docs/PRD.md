@@ -1,5 +1,9 @@
 PRD: KSound-Monitor System Tray Agent
 
+Note: This document is the original product brief. The current implementation uses
+`pactl subscribe` for event monitoring and `QSystemTrayIcon` for tray integration,
+which is simpler than the initial D-Bus and KStatusNotifierItem direction below.
+
 This Product Requirements Document (PRD) outlines the development of
 "KSound-Monitor," a lightweight system tray application for KDE Plasma (2026) that dynamically updates its icon based on the active audio output device and provides a toggle menu.
 

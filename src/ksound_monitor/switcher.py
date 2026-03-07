@@ -107,6 +107,46 @@ class AudioSwitcher:
             return False
 
     @staticmethod
+    def move_sink_inputs_to_sink(sink_name: str) -> bool:
+        """Move active playback streams to the selected sink.
+
+        Args:
+            sink_name: The target sink name.
+
+        Returns:
+            True if the operation completed without command failures, False otherwise.
+        """
+        try:
+            result = subprocess.run(
+                ["pactl", "-f", "json", "list", "sink-inputs"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            if result.returncode != 0:
+                return False
+
+            sink_inputs = json.loads(result.stdout)
+            for item in sink_inputs:
+                input_index = item.get("index")
+                if input_index is None:
+                    continue
+
+                move_result = subprocess.run(
+                    ["pactl", "move-sink-input", str(input_index), sink_name],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                )
+                if move_result.returncode != 0:
+                    return False
+
+            return True
+
+        except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
+            return False
+
+    @staticmethod
     def get_default_sink() -> Sink | None:
         """Get the default sink as a Sink object.
 

@@ -6,14 +6,16 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/ksound-monitor
+ExecStart=ksound-monitor
 Restart=on-failure
 RestartSec=5
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:%h/.local/bin
 
 # Security hardening
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only
+ReadWritePaths=%h/.config/ksound-monitor
 PrivateTmp=true
 
 [Install]

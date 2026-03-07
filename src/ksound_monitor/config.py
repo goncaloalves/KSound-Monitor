@@ -78,7 +78,7 @@ def ensure_config_exists() -> Path:
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
     if not CONFIG_FILE.exists():
-        CONFIG_FILE.write_text(DEFAULT_CONFIG)
+        CONFIG_FILE.write_text(DEFAULT_CONFIG, encoding="utf-8")
 
     return CONFIG_FILE
 
@@ -131,7 +131,7 @@ def _parse_config(data: dict) -> Config:
     # Parse settings section
     settings = data.get("settings", {})
     default_icon = settings.get("default_icon", "audio-volume-medium")
-    poll_interval = settings.get("poll_interval_seconds", 5)
+    poll_interval = int(settings.get("poll_interval_seconds", 5))
 
     return Config(
         mappings=mappings,

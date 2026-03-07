@@ -108,8 +108,10 @@ class TrayIcon:
         from .switcher import AudioSwitcher
 
         if AudioSwitcher.set_default_sink(sink_name):
-            # The monitor will detect the change and update the icon
-            pass
+            if not AudioSwitcher.move_sink_inputs_to_sink(sink_name):
+                print(
+                    f"Warning: switched default sink but failed to move active streams: {sink_name}"
+                )
         else:
             print(f"Failed to switch to sink: {sink_name}")
 

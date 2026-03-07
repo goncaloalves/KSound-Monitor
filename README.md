@@ -1,6 +1,6 @@
 # KSound-Monitor
 
-A lightweight system tray application for KDE Plasma that monitors the active audio output device and provides quick switching between available outputs.
+A lightweight system tray application for KDE Plasma that monitors the active audio output device, updates its tray icon to match the current sink, and provides quick switching between available outputs.
 
 ## Features
 
@@ -11,9 +11,13 @@ A lightweight system tray application for KDE Plasma that monitors the active au
 - **Configurable mappings** - Customize which icons are used for your devices
 - **Low resource usage** - Event-driven monitoring via `pactl subscribe`, no polling
 
+## Status
+
+KSound-Monitor is functional, but still early-stage software. The current implementation uses `pactl subscribe` for event-driven updates and `QSystemTrayIcon` for tray integration.
+
 ## Requirements
 
-- **Python 3.13+**
+- **Python 3.11+**
 - **KDE Plasma 6.x** (Wayland or X11)
 - **PipeWire** or **PulseAudio** audio server
 - **pactl** (from `pulseaudio-utils` or `pipewire-pulse`)
@@ -48,9 +52,12 @@ cd ksound-monitor
 # Install in a virtual environment
 python -m venv .venv
 source .venv/bin/activate
-pip install .
+pip install -e .
+```
 
-# Or install system-wide
+### Standard Install
+
+```bash
 pip install .
 ```
 
@@ -71,6 +78,8 @@ ksound-monitor
 ```
 
 The application will appear in your system tray. Right-click the icon to see available audio outputs and switch between them.
+
+When you switch sinks from the menu, KSound-Monitor also attempts to move active playback streams to the newly selected default sink.
 
 ### Stopping
 
@@ -99,6 +108,8 @@ systemctl --user status ksound-monitor
 # View logs
 journalctl --user -u ksound-monitor -f
 ```
+
+The provided service uses `ksound-monitor` from your `PATH` and explicitly allows writing the app config under `~/.config/ksound-monitor`.
 
 ## Configuration
 
@@ -161,6 +172,18 @@ To browse all available icons, use a tool like:
 kiconexplorer
 ```
 
+## Development
+
+### Run Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### CI
+
+GitHub Actions runs the test suite on Python 3.11, 3.12, and 3.13 using `.github/workflows/ci.yml`.
+
 ## Project Structure
 
 ```
@@ -214,6 +237,15 @@ sudo apt install pulseaudio-utils
 ### Application crashes on PipeWire restart
 
 The application will automatically attempt to reconnect to the audio server. If it fails after 3 attempts, it falls back to polling mode.
+
+### Existing audio does not move after switching
+
+KSound-Monitor attempts to move active playback streams after changing the default sink. If some applications stay on the old sink, restart playback in that application and verify `pactl` can see the stream.
+
+## Public Repo Notes
+
+- This repository is intended to be publishable as-is: generated files should stay ignored, tests should pass locally, and no secrets or personal data should be required to run it.
+- The original product brief lives in `docs/PRD.md`; it is intentionally kept as a historical planning document even where the implementation took a simpler route.
 
 ## License
 
