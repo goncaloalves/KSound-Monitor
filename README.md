@@ -2,6 +2,14 @@
 
 A lightweight system tray application for KDE Plasma that monitors the active audio output device, updates its tray icon to match the current sink, and provides quick switching between available outputs.
 
+## Screenshots
+
+![Tray menu](docs/screenshots/tray-menu.png)
+
+![Configure dialog](docs/screenshots/configure-dialog.png)
+
+![Icon picker](docs/screenshots/icon-picker.png)
+
 ## Features
 
 - **Dynamic tray icon** - Changes based on the active audio output (headphones, speakers, HDMI, Bluetooth, etc.)
