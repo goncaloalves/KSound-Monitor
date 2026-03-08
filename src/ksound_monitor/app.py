@@ -6,6 +6,7 @@ import sys
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QSystemTrayIcon
 
+from .autostart import sync_autostart
 from .config import Config, load_config
 from .monitor import AudioMonitor
 from .tray import TrayIcon
@@ -18,6 +19,7 @@ class KSoundMonitorApp:
         """Initialize the application."""
         # Load configuration
         self._config: Config = load_config()
+        sync_autostart(self._config)
 
         # Create Qt application
         self._app = QApplication(sys.argv)

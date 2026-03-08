@@ -1,0 +1,27 @@
+pkgname=ksound-monitor
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="KDE Plasma tray app for monitoring and switching audio outputs"
+arch=('any')
+url="https://github.com/ksound-monitor/ksound-monitor"
+license=('MIT')
+depends=('python' 'python-pyside6' 'libpulse')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 data/ksound-monitor.desktop "$pkgdir/usr/share/applications/ksound-monitor.desktop"
+  install -Dm644 data/ksound-monitor.service "$pkgdir/usr/share/ksound-monitor/ksound-monitor.service"
+  install -Dm644 data/icons/ksound-monitor.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/ksound-monitor.svg"
+  install -Dm644 data/icons/ksound-monitor-symbolic.svg "$pkgdir/usr/share/icons/hicolor/symbolic/apps/ksound-monitor-symbolic.svg"
+}

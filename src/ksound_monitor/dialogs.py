@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
+    QCheckBox,
     QDialog,
     QDialogButtonBox,
     QGridLayout,
@@ -20,6 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .autostart import sync_autostart
 from .config import Config, save_config
 
 if TYPE_CHECKING:
@@ -187,6 +189,10 @@ class ConfigureDialog(QDialog):
         intro.setWordWrap(True)
         layout.addWidget(intro)
 
+        self._autostart_checkbox = QCheckBox("Start automatically with KDE")
+        self._autostart_checkbox.setChecked(config.autostart_enabled)
+        layout.addWidget(self._autostart_checkbox)
+
         scroll_area = QScrollArea()
         scroll_area.setWidgetResizable(True)
         layout.addWidget(scroll_area, stretch=1)
@@ -302,10 +308,13 @@ class ConfigureDialog(QDialog):
         for sink in self._sinks:
             self._config.set_device_icon(sink.name, self._selected_icons.get(sink.name))
 
+        self._config.autostart_enabled = self._autostart_checkbox.isChecked()
+
         save_config(self._config)
+        sync_autostart(self._config)
         self.accept()
 
-    def _get_sink_by_name(self, sink_name: str) -> "Sink" | None:
+    def _get_sink_by_name(self, sink_name: str):
         for sink in self._sinks:
             if sink.name == sink_name:
                 return sink

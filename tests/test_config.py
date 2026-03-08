@@ -87,6 +87,11 @@ class ConfigParsingTests(unittest.TestCase):
             "audio-headphones", config.get_automatic_icon_for_sink("USB Headphones")
         )
 
+    def test_autostart_setting_defaults_to_true(self):
+        config = _parse_config({})
+
+        self.assertTrue(config.autostart_enabled)
+
 
 if __name__ == "__main__":
     unittest.main()
