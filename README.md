@@ -79,6 +79,14 @@ ksound-monitor
 
 The application will appear in your system tray. Right-click the icon to see available audio outputs and switch between them.
 
+If you do not want to activate the virtual environment manually, you can also run:
+
+```bash
+./run.sh
+```
+
+The script reuses `.venv` or `venv` when present, or creates `.venv` automatically on first run.
+
 When you switch sinks from the menu, KSound-Monitor also attempts to move active playback streams to the newly selected default sink.
 
 ### Stopping
