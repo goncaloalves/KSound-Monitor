@@ -6,6 +6,7 @@ A lightweight system tray application for KDE Plasma that monitors the active au
 
 - **Dynamic tray icon** - Changes based on the active audio output (headphones, speakers, HDMI, Bluetooth, etc.)
 - **Quick device switching** - Right-click menu to switch between available audio sinks
+- **Visual device configuration** - Assign exact icons per output from a built-in Configure dialog
 - **Automatic updates** - Icon updates instantly when devices are plugged in, unplugged, or switched
 - **Native KDE integration** - Uses StatusNotifierItem protocol and respects Plasma's icon themes
 - **Configurable mappings** - Customize which icons are used for your devices
@@ -14,6 +15,8 @@ A lightweight system tray application for KDE Plasma that monitors the active au
 ## Status
 
 KSound-Monitor is functional, but still early-stage software. The current implementation uses `pactl subscribe` for event-driven updates and `QSystemTrayIcon` for tray integration.
+
+The tray menu now includes a `Configure...` action for exact per-device icon assignments, with a curated visual picker for the most common icon-theme choices.
 
 ## Requirements
 
@@ -89,6 +92,8 @@ The script reuses `.venv` or `venv` when present, or creates `.venv` automatical
 
 When you switch sinks from the menu, KSound-Monitor also attempts to move active playback streams to the newly selected default sink.
 
+Use `Configure...` from the tray menu to assign exact icons to each detected audio output and choose whether the app should auto-start with KDE.
+
 ### Stopping
 
 Right-click the tray icon and select **Quit**, or press `Ctrl+C` in the terminal.
@@ -100,6 +105,8 @@ Right-click the tray icon and select **Quit**, or press `Ctrl+C` in the terminal
 ```bash
 cp data/ksound-monitor.desktop ~/.config/autostart/
 ```
+
+The app also manages this automatically by default. You can toggle KDE autostart from the `Configure...` dialog.
 
 ### Option 2: Systemd User Service
 
@@ -126,6 +133,11 @@ Configuration is stored in `~/.config/ksound-monitor/config.toml`. A default con
 ### Example Configuration
 
 ```toml
+[device_icons]
+# Exact sink name = "icon-name"
+# Exact matches win over regex mappings below
+"alsa_output.usb-Logitech_USB_Headset-00.analog-stereo" = "audio-headphones"
+
 [mappings]
 # Pattern (regex) = "icon-name"
 # Patterns are matched case-insensitively against sink descriptions
@@ -144,7 +156,12 @@ default_icon = "audio-volume-medium"
 
 # Fallback polling interval (seconds) if pactl subscribe fails
 poll_interval_seconds = 5
+
+# Create or remove the KDE autostart entry automatically
+autostart_enabled = true
 ```
+
+Exact per-device assignments are the recommended way to configure icons because they survive similar device descriptions and let you choose icons visually from the app.
 
 ### Finding Sink Descriptions
 
@@ -192,6 +209,16 @@ python -m unittest discover -s tests -v
 
 GitHub Actions runs the test suite on Python 3.11, 3.12, and 3.13 using `.github/workflows/ci.yml`.
 
+## Packaging
+
+### Executable Builds
+
+PyInstaller scaffolding is included at `packaging/pyinstaller/ksound-monitor.spec` for Linux desktop builds.
+
+### Arch / AUR
+
+A starter AUR recipe is included at `packaging/aur/PKGBUILD`. For a real AUR publish, create a tagged release, update checksums, and publish the PKGBUILD in an AUR git repository.
+
 ## Project Structure
 
 ```
@@ -227,6 +254,7 @@ ksound-monitor/
 1. Check your config file patterns match your device descriptions
 2. Run `pactl list sinks` to verify device names
 3. Ensure the icon names exist in your icon theme
+4. If you use exact per-device overrides, open `Configure...` and confirm the assigned icon still exists in your current theme
 
 ### pactl not found
 

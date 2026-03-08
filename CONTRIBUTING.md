@@ -22,3 +22,4 @@ python -m unittest discover -s tests -v
 - Prefer small, reviewable pull requests
 - Update `README.md` when behavior changes
 - Add or update tests when changing parsing or switching logic
+- Keep the curated icon picker useful for common audio-output scenarios
