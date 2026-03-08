@@ -1,11 +1,17 @@
 # KSound-Monitor Configuration
 # Copy this file to ~/.config/ksound-monitor/config.toml
 #
+# Exact device mappings win over regex mappings.
+
+[device_icons]
+# Exact sink name = "icon-name"
+# "alsa_output.usb-My_Headset-00.analog-stereo" = "audio-headphones"
+
+[mappings]
 # Device-to-icon mappings use regex patterns (case-insensitive).
 # Patterns are matched against the sink description from PulseAudio/PipeWire.
 # First matching pattern wins.
 
-[mappings]
 # Headphones and headsets
 ".*headphone.*" = "audio-headphones"
 ".*headset.*" = "audio-headset"
@@ -34,3 +40,6 @@ default_icon = "audio-volume-medium"
 # Fallback polling interval in seconds
 # Used only if pactl subscribe fails to start
 poll_interval_seconds = 5
+
+# Create an autostart entry in ~/.config/autostart
+autostart_enabled = true

@@ -47,7 +47,7 @@ class TrayIcon:
             sink_description: The description of the current default sink.
         """
         self._current_sink_name = sink_name
-        icon_name = self._config.get_icon_for_sink(sink_description)
+        icon_name = self._config.get_icon_for_sink(sink_name, sink_description)
         self._set_icon(icon_name)
         self._tray.setToolTip(f"Audio: {sink_description}")
 
