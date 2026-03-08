@@ -3,12 +3,12 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc="KDE Plasma tray app for monitoring and switching audio outputs"
 arch=('any')
-url="https://github.com/ksound-monitor/ksound-monitor"
+url="https://github.com/goncaloalves/KSound-Monitor"
 license=('MIT')
 depends=('python' 'python-pyside6' 'libpulse')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('98e26ed2b05f0eb3633b5dc4326e5cf57c9c2e5e33523ae72c840708dc0d57d9')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
