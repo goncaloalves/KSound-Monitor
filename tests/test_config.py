@@ -75,6 +75,18 @@ class ConfigParsingTests(unittest.TestCase):
         self.assertIn('"alsa_output.usb" = "audio-headphones"', serialized)
         self.assertIn("autostart_enabled = true", serialized)
 
+    def test_automatic_icon_lookup_ignores_exact_device_overrides(self):
+        config = _parse_config(
+            {
+                "device_icons": {"alsa_output.usb": "audio-card"},
+                "mappings": {".*headphone.*": "audio-headphones"},
+            }
+        )
+
+        self.assertEqual(
+            "audio-headphones", config.get_automatic_icon_for_sink("USB Headphones")
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

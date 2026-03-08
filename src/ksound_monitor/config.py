@@ -75,6 +75,11 @@ class Config:
         if exact_icon:
             return exact_icon
 
+        return self.get_automatic_icon_for_sink(sink_description)
+
+    def get_automatic_icon_for_sink(self, sink_description: str) -> str:
+        """Get the icon from regex mappings and the default icon only."""
+
         description_lower = sink_description.lower()
         for mapping in self.mappings:
             if mapping.pattern.search(description_lower):

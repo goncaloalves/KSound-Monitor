@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
+from .dialogs import ConfigureDialog
+
 if TYPE_CHECKING:
     from PySide6.QtWidgets import QApplication
 
@@ -24,6 +26,7 @@ class TrayIcon:
         self._app = app
         self._config = config
         self._current_sink_name: str | None = None
+        self._current_sink_description: str | None = None
 
         # Create the system tray icon
         self._tray = QSystemTrayIcon()
@@ -47,6 +50,7 @@ class TrayIcon:
             sink_description: The description of the current default sink.
         """
         self._current_sink_name = sink_name
+        self._current_sink_description = sink_description
         icon_name = self._config.get_icon_for_sink(sink_name, sink_description)
         self._set_icon(icon_name)
         self._tray.setToolTip(f"Audio: {sink_description}")
@@ -95,6 +99,12 @@ class TrayIcon:
         if sinks:
             self._menu.addSeparator()
 
+        configure_action = QAction("Configure...", self._menu)
+        configure_action.triggered.connect(self._open_configure_dialog)
+        self._menu.addAction(configure_action)
+
+        self._menu.addSeparator()
+
         quit_action = QAction("Quit", self._menu)
         quit_action.triggered.connect(self._app.quit)
         self._menu.addAction(quit_action)
@@ -114,6 +124,19 @@ class TrayIcon:
                 )
         else:
             print(f"Failed to switch to sink: {sink_name}")
+
+    def _open_configure_dialog(self) -> None:
+        """Open the per-device icon configuration dialog."""
+        from .switcher import AudioSwitcher
+
+        sinks = AudioSwitcher.get_sinks()
+        dialog = ConfigureDialog(self._config, sinks)
+        if dialog.exec() != dialog.DialogCode.Accepted:
+            return
+
+        if self._current_sink_name and self._current_sink_description:
+            self.update_icon(self._current_sink_name, self._current_sink_description)
+        self.rebuild_menu()
 
     def show(self) -> None:
         """Show the tray icon."""
