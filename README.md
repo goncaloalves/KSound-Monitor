@@ -221,11 +221,32 @@ GitHub Actions runs the test suite on Python 3.11, 3.12, and 3.13 using `.github
 
 ### Executable Builds
 
-PyInstaller scaffolding is included at `packaging/pyinstaller/ksound-monitor.spec` for Linux desktop builds.
+PyInstaller is used to produce a standalone, self-contained executable (bundles Python + PySide6 + Qt plugins).
+
+```bash
+# Build with the convenience script
+./packaging/pyinstaller/build.sh
+
+# Or use the Makefile target
+make build-pyinstaller
+```
+
+Output goes to `dist/ksound-monitor/`. Run it directly:
+```bash
+./dist/ksound-monitor/ksound-monitor
+```
+
+The build script works both in an AUR chroot and in a local checkout (auto-creates a venv if PySide6 is not available system-wide).
 
 ### Arch / AUR
 
-A starter AUR recipe is included at `packaging/aur/PKGBUILD`. For a real AUR publish, create a tagged release, update checksums, and publish the PKGBUILD in an AUR git repository.
+The `packaging/aur/` directory contains the AUR PKGBUILD, which builds the standalone executable via PyInstaller (rather than installing as a Python package). The resulting package bundles all Python + Qt dependencies, with only `libpulse` required at runtime.
+
+To publish a new release:
+1. Tag the release on GitHub and create the source tarball
+2. Update `pkgver` and `sha256sums` in `PKGBUILD`
+3. Regenerate `.SRCINFO` with `makepkg --printsrcinfo > .SRCINFO`
+4. Push to the AUR repository
 
 ## Project Structure
 
