@@ -17,8 +17,8 @@ PROJECT_ROOT="$(cd "$SPEC_DIR/../.." && pwd)"
 cd "$PROJECT_ROOT"
 
 # --- Dependency check & venv setup (only needed for manual builds) ---
-if ! python -c "import PySide6" 2>/dev/null; then
-    echo "PySide6 not found — trying virtual environment..."
+if ! python -c "import PySide6" 2>/dev/null || ! command -v pyinstaller &>/dev/null; then
+    echo "Checking virtual environment for PySide6 / PyInstaller..."
 
     VENV_DIR=""
     for d in .venv venv; do

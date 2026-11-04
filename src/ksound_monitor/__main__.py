@@ -9,7 +9,7 @@ def main() -> int:
     Returns:
         The exit code.
     """
-    from .app import KSoundMonitorApp
+    from ksound_monitor.app import KSoundMonitorApp
 
     app = KSoundMonitorApp()
     return app.run()

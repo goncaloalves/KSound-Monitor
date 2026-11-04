@@ -2,7 +2,7 @@
 
 # Build standalone executable with PyInstaller
 build-pyinstaller:
-	./packaging/pyinstaller/build.sh
+	bash ./packaging/pyinstaller/build.sh
 
 # Run from source (uses venv if available)
 run:

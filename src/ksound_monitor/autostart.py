@@ -14,11 +14,14 @@ def _executable_path() -> str:
     """Return the path to use in the autostart desktop entry.
 
     When running from a PyInstaller bundle, uses the actual binary path
-    so autostart still works after the build. Falls back to the command
-    name for pip-installed usage.
+    unless installed system-wide under /usr/lib/ksound-monitor, where
+    the /usr/bin/ksound-monitor wrapper should be used.
     """
     if getattr(sys, "frozen", False):
-        return str(sys.executable)
+        exe = Path(sys.executable).resolve()
+        if str(exe) == "/usr/lib/ksound-monitor/ksound-monitor" and Path("/usr/bin/ksound-monitor").exists():
+            return "ksound-monitor"
+        return str(exe)
     return "ksound-monitor"
 
 

@@ -53,12 +53,30 @@ sudo apt install python3-pyside6 pipewire-pulse
 
 ## Installation
 
-### From Source (Recommended)
+### Arch Linux (Pre-built Package via `pacman`)
+
+Download `ksound-monitor-0.1.0-1-x86_64.pkg.tar.zst` from the [GitHub Releases](https://github.com/goncaloalves/KSound-Monitor/releases) page and install it directly with `pacman`:
+
+```bash
+sudo pacman -U ksound-monitor-0.1.0-1-x86_64.pkg.tar.zst
+```
+
+Or build and install the Arch package from source using `makepkg`:
+
+```bash
+git clone https://github.com/goncaloalves/KSound-Monitor.git
+cd KSound-Monitor/packaging/aur
+makepkg -si
+```
+
+Installing via `pacman` adds `ksound-monitor` to `/usr/bin/ksound-monitor`, registers a desktop shortcut in the KDE Application Launcher (Start Menu), and installs the icons and systemd user service.
+
+### From Source (Virtual Environment)
 
 ```bash
 # Clone the repository
-git clone https://github.com/ksound-monitor/ksound-monitor.git
-cd ksound-monitor
+git clone https://github.com/goncaloalves/KSound-Monitor.git
+cd KSound-Monitor
 
 # Install in a virtual environment
 python -m venv .venv

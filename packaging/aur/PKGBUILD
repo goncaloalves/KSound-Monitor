@@ -1,4 +1,4 @@
-# Maintainer: Goncalo Alves <goncalo@example.com>
+# Maintainer: Goncalo Alves <goncalo.alves@hotmail.com>
 pkgname=ksound-monitor
 pkgver=0.1.0
 pkgrel=1
@@ -9,11 +9,11 @@ license=('MIT')
 depends=('libpulse' 'glibc')
 makedepends=('python' 'python-pyside6' 'pyinstaller' 'qt6-base' 'qt6-svg')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('98e26ed2b05f0eb3633b5dc4326e5cf57c9c2e5e33523ae72c840708dc0d57d9')
+sha256sums=('4fd6a96915f1d7de67d8946f2bd3850ee15abd0a16a9557aa272fdbc445286d1')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
-  ./packaging/pyinstaller/build.sh
+  bash ./packaging/pyinstaller/build.sh
 }
 
 package() {

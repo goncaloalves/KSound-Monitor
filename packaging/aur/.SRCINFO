@@ -13,6 +13,6 @@ pkgbase = ksound-monitor
 	depends = libpulse
 	depends = glibc
 	source = ksound-monitor-0.1.0.tar.gz::https://github.com/goncaloalves/KSound-Monitor/releases/download/v0.1.0/ksound-monitor-0.1.0.tar.gz
-	sha256sums = 98e26ed2b05f0eb3633b5dc4326e5cf57c9c2e5e33523ae72c840708dc0d57d9
+	sha256sums = 4fd6a96915f1d7de67d8946f2bd3850ee15abd0a16a9557aa272fdbc445286d1
 
 pkgname = ksound-monitor
