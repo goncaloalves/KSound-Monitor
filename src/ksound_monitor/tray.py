@@ -2,10 +2,11 @@
 
 from typing import TYPE_CHECKING
 
-from PySide6.QtGui import QAction, QIcon
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
 from .dialogs import ConfigureDialog
+from .icons import resolve_icon
 
 if TYPE_CHECKING:
     from PySide6.QtWidgets import QApplication
@@ -61,13 +62,7 @@ class TrayIcon:
         Args:
             icon_name: The name of the icon (from the system theme).
         """
-        icon = QIcon.fromTheme(icon_name)
-        if icon.isNull():
-            # Fallback to default icon if the requested one isn't found
-            icon = QIcon.fromTheme(self._config.default_icon)
-        if icon.isNull():
-            # Last resort fallback
-            icon = QIcon.fromTheme("audio-volume-medium")
+        icon = resolve_icon(icon_name, fallback_icon=self._config.default_icon)
         self._tray.setIcon(icon)
 
     def rebuild_menu(self) -> None:

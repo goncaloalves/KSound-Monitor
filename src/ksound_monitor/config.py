@@ -24,7 +24,8 @@ DEFAULT_CONFIG = """\
 ".*hdmi.*" = "video-display"
 ".*displayport.*" = "video-display"
 ".*dp.*output.*" = "video-display"
-".*bluetooth.*" = "bluetooth-active"
+".*bluetooth.*" = "audio-headphones-bluetooth"
+".*soundcore.*" = "audio-headphones-bluetooth"
 ".*usb.*" = "audio-card"
 
 [settings]
@@ -250,7 +251,8 @@ def _get_default_mappings() -> list[IconMapping]:
         (r".*hdmi.*", "video-display"),
         (r".*displayport.*", "video-display"),
         (r".*dp.*output.*", "video-display"),
-        (r".*bluetooth.*", "bluetooth-active"),
+        (r".*bluetooth.*", "audio-headphones-bluetooth"),
+        (r".*soundcore.*", "audio-headphones-bluetooth"),
         (r".*usb.*", "audio-card"),
     ]
     return [

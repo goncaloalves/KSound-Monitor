@@ -9,7 +9,7 @@ license=('MIT')
 depends=('libpulse' 'glibc')
 makedepends=('python' 'python-pyside6' 'pyinstaller' 'qt6-base' 'qt6-svg')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('4fd6a96915f1d7de67d8946f2bd3850ee15abd0a16a9557aa272fdbc445286d1')
+sha256sums=('d12128e73606e6386aeff3acb38dfe6bcddaced8471b05603cae787ce49b379a')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"

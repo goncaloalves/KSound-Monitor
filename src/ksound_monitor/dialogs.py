@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from .autostart import sync_autostart
 from .config import Config, save_config
+from .icons import resolve_icon
 
 if TYPE_CHECKING:
     from .switcher import Sink
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
 
 COMMON_ICONS: list[tuple[str, str]] = [
     ("audio-headphones", "Headphones"),
+    ("audio-headphones-bluetooth", "Headphones (Bluetooth)"),
     ("audio-headset", "Headset"),
     ("audio-speakers", "Speakers"),
     ("audio-card", "Audio Card"),
@@ -118,7 +120,7 @@ class IconPickerDialog(QDialog):
     def _populate_icons(self, current_icon: str | None) -> None:
         current_item: QListWidgetItem | None = None
         for icon_name, label in COMMON_ICONS:
-            item = QListWidgetItem(QIcon.fromTheme(icon_name), label)
+            item = QListWidgetItem(resolve_icon(icon_name), label)
             item.setData(Qt.ItemDataRole.UserRole, icon_name)
             item.setToolTip(icon_name)
             self._icon_list.addItem(item)
@@ -153,7 +155,7 @@ class IconPickerDialog(QDialog):
             self._preview.clear()
             return
 
-        icon = QIcon.fromTheme(icon_name)
+        icon = resolve_icon(icon_name)
         if icon.isNull():
             self._preview.setText("?")
             return
@@ -296,7 +298,7 @@ class ConfigureDialog(QDialog):
         preview = row["preview"]
         status = row["status"]
 
-        icon = QIcon.fromTheme(icon_name)
+        icon = resolve_icon(icon_name)
         if icon.isNull():
             preview.setText("?")
         else:
